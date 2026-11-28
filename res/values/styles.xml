@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- black cursor and selection handles instead of Material's teal -->
+    <style name="Ink" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:colorAccent">@color/ink</item>
+    </style>
+</resources>
