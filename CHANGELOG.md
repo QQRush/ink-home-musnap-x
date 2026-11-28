@@ -1,0 +1,13 @@
+# Changelog
+
+## 1.0.0
+
+First public release.
+
+- Home screen: date and time, Notes / Library / Quick note, Files / Settings / Boox home, app list, year bar, status line.
+- Takes over the Home button on firmware 4.2 without root.
+- Quick note opens a blank page instead of the last used template.
+- Personalize screen for name, title and one of twelve icons. Hold the status line to open it.
+- App icon.
+
+Tested on a Go 10.3 (Gen II) Lumi, firmware 4.2.
