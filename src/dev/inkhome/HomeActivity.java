@@ -146,7 +146,7 @@ public class HomeActivity extends Activity {
                 primary(Glyph.Kind.NOTEBOOK, "Notes", "notebooks, planner",
                         () -> open(musnapActivity("com.zhangyue.iReader.Eink.Activity.alias.ActivityAliasNotebook"))),
                 primary(Glyph.Kind.BOOKS, "Library", "books and PDFs",
-                        () -> open(musnapActivity("com.zhangyue.iReader.Eink.Activity.alias.ActivityAliasBookShelf"))),
+                        () -> openReader()),
                 primary(Glyph.Kind.PEN, "Quick note", "blank page, pen ready",
                         () -> open(musnapActivity("com.zhangyue.iReader.Eink.Activity.note.ActivityFloatNote")))),
                 widthMatch(dp(228)));
