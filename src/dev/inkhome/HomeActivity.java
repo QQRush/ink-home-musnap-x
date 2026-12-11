@@ -4,6 +4,7 @@ import android.app.Activity;
 import android.content.BroadcastReceiver;
 import android.content.ComponentName;
 import android.content.Context;
+import android.content.res.Configuration;
 import android.content.Intent;
 import android.content.IntentFilter;
 import android.content.pm.PackageManager;
@@ -80,6 +81,13 @@ public class HomeActivity extends Activity {
             showClockBits();
         }
     };
+
+    @Override
+    protected void attachBaseContext(Context newBase) {
+        Configuration configuration = new Configuration(newBase.getResources().getConfiguration());
+        configuration.densityDpi = 480;
+        super.attachBaseContext(newBase.createConfigurationContext(configuration));
+    }
 
     @Override
     protected void onCreate(Bundle state) {
