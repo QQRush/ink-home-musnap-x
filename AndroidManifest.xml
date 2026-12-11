@@ -11,6 +11,7 @@
 
     <!-- Android 11+ hides other apps' launcher entries unless we ask -->
     <queries>
+        <package android:name="com.zhangyue.iReader.Eink" />
         <intent>
             <action android:name="android.intent.action.MAIN" />
             <category android:name="android.intent.category.LAUNCHER" />
