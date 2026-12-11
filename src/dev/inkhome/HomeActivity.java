@@ -135,21 +135,21 @@ public class HomeActivity extends Activity {
         page.addView(rule(), ruleParams(dp(3), dp(26), 0));
 
         page.addView(row(
-                primary(Glyph.Kind.BOOKS, "Reader", "books and documents",
-                        this::openReader),
-                primary(Glyph.Kind.FOLDER, "Files", "browse device storage",
-                        () -> open(new Intent(Intent.ACTION_OPEN_DOCUMENT)
-                                .setType("*/*").addCategory(Intent.CATEGORY_OPENABLE))),
-                primary(Glyph.Kind.SLIDERS, "Settings", "Android settings",
-                        () -> open(new Intent(Settings.ACTION_SETTINGS)))),
+                primary(Glyph.Kind.NOTEBOOK, "Notes", "notebooks, planner",
+                        () -> open(musnapActivity("com.zhangyue.iReader.Eink.Activity.alias.ActivityAliasNotebook"))),
+                primary(Glyph.Kind.BOOKS, "Library", "books and PDFs",
+                        () -> open(musnapActivity("com.zhangyue.iReader.Eink.Activity.alias.ActivityAliasBookShelf"))),
+                primary(Glyph.Kind.PEN, "Quick note", "blank page, pen ready",
+                        () -> open(musnapActivity("com.zhangyue.iReader.Eink.Activity.note.ActivityFloatNote")))),
                 widthMatch(dp(228)));
         page.addView(rule(), ruleParams(dp(1), 0, 0));
 
         page.addView(row(
-                secondary(Glyph.Kind.GRID, "Original home", stockHomeIntent()),
-                secondary(Glyph.Kind.PEN, "Personalize", new Intent(this, PersonalizeActivity.class)),
-                secondary(Glyph.Kind.FOLDER, "App settings",
-                        new Intent(Settings.ACTION_MANAGE_APPLICATIONS_SETTINGS))),
+                secondary(Glyph.Kind.FOLDER, "Files",
+                        new Intent(Intent.ACTION_OPEN_DOCUMENT)
+                                .setType("*/*").addCategory(Intent.CATEGORY_OPENABLE)),
+                secondary(Glyph.Kind.SLIDERS, "Settings", new Intent(Settings.ACTION_SETTINGS)),
+                secondary(Glyph.Kind.GRID, "Original home", stockHomeIntent())),
                 widthMatch(dp(84)));
         page.addView(rule(), ruleParams(dp(3), 0, dp(18)));
 
@@ -372,6 +372,12 @@ public class HomeActivity extends Activity {
     }
 
     // ---- opening things
+
+    /** Build an explicit intent for a verified native Musnap/iReader activity. */
+    private Intent musnapActivity(String className) {
+        return new Intent(Intent.ACTION_MAIN)
+                .setComponent(new ComponentName("com.zhangyue.iReader.Eink", className));
+    }
 
     /** Open the iReader application installed on the Musnap X. */
     private void openReader() {
