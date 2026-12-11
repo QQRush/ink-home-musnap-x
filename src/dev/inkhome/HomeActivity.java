@@ -135,20 +135,21 @@ public class HomeActivity extends Activity {
         page.addView(rule(), ruleParams(dp(3), dp(26), 0));
 
         page.addView(row(
-                primary(Glyph.Kind.NOTEBOOK, "Notes", "notebooks, planner",
-                        () -> open(stockTab("OPEN_NOTE"))),
-                primary(Glyph.Kind.BOOKS, "Library", "books and PDFs",
-                        () -> open(new Intent("com.onyx.action.LIBRARY"))),
-                primary(Glyph.Kind.PEN, "Quick note", "blank page, pen ready",
-                        this::openBlankNote)),
+                primary(Glyph.Kind.BOOKS, "Reader", "books and documents",
+                        this::openReader),
+                primary(Glyph.Kind.FOLDER, "Files", "browse device storage",
+                        () -> open(new Intent(Intent.ACTION_OPEN_DOCUMENT)
+                                .setType("*/*").addCategory(Intent.CATEGORY_OPENABLE))),
+                primary(Glyph.Kind.SLIDERS, "Settings", "Android settings",
+                        () -> open(new Intent(Settings.ACTION_SETTINGS)))),
                 widthMatch(dp(228)));
         page.addView(rule(), ruleParams(dp(1), 0, 0));
 
         page.addView(row(
-                secondary(Glyph.Kind.FOLDER, "Files", new Intent("com.onyx.action.STORAGE")),
-                secondary(Glyph.Kind.SLIDERS, "Settings", new Intent("com.onyx.action.SETTING")),
-                secondary(Glyph.Kind.GRID, "Boox home",
-                        new Intent(HomeRouter.ACTION_MAIN_SCREEN).setComponent(HomeRouter.STOCK_MAIN))),
+                secondary(Glyph.Kind.GRID, "Original home", stockHomeIntent()),
+                secondary(Glyph.Kind.PEN, "Personalize", new Intent(this, PersonalizeActivity.class)),
+                secondary(Glyph.Kind.FOLDER, "App settings",
+                        new Intent(Settings.ACTION_MANAGE_APPLICATIONS_SETTINGS))),
                 widthMatch(dp(84)));
         page.addView(rule(), ruleParams(dp(3), 0, dp(18)));
 
@@ -295,7 +296,8 @@ public class HomeActivity extends Activity {
         for (ResolveInfo ri : pm.queryIntentActivities(query, 0)) {
             String pkg = ri.activityInfo.packageName;
             // skip ourselves and the stock launcher, which has its own tile
-            if (pkg.equals(getPackageName()) || pkg.equals(HomeRouter.STOCK_MAIN.getPackageName())) continue;
+            if (pkg.equals(getPackageName())
+                    || pkg.equals("com.szzy.ireader.ink.launcher")) continue;
             apps.add(new App(String.valueOf(ri.loadLabel(pm)).trim(),
                     new ComponentName(pkg, ri.activityInfo.name)));
         }
@@ -371,51 +373,22 @@ public class HomeActivity extends Activity {
 
     // ---- opening things
 
-    /**
-     * Boox's own quick-note action reuses whatever template you picked last.
-     * To get a blank page we start the note editor ourselves, with the same
-     * extras the stock quick-note screen sends but an empty background
-     * (type 0, or 100 for the landscape one).
-     */
-    private void openBlankNote() {
-        try {
-            DisplayMetrics screen = new DisplayMetrics();
-            getWindowManager().getDefaultDisplay().getRealMetrics(screen);
-            int blank = screen.widthPixels > screen.heightPixels ? 100 : 0;
-            String title = "Quick note "
-                    + new SimpleDateFormat("d MMM HH.mm", Locale.getDefault()).format(new Date());
-            JSONObject note = new JSONObject()
-                    .put("title", title)
-                    .put("activeScene", 0)
-                    .put("pageRect", new JSONObject().put("left", 0).put("top", 0)
-                            .put("right", screen.widthPixels).put("bottom", screen.heightPixels))
-                    .put("bkGroundRes", new JSONObject().put("type", blank)
-                            .put("resId", String.valueOf(blank)).put("value", String.valueOf(blank))
-                            .put("visible", true));
-            startActivity(new Intent()
-                    .setComponent(new ComponentName("com.onyx.android.note",
-                            "com.onyx.android.note.note.ui.ScribbleActivity"))
-                    .putExtra("OPEN_NOTE_BEAN", note.toString())
-                    .putExtra("CREATE_NOTE_INTENT_ID", UUID.randomUUID().toString().replace("-", ""))
-                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
-        } catch (Exception e) {
-            // editor changed under us; the stock action still works
-            open(new Intent("com.onyx.intent.action.QUICK_NOTE"));
+    /** Open the iReader application installed on the Musnap X. */
+    private void openReader() {
+        Intent launch = getPackageManager().getLaunchIntentForPackage("com.zhangyue.iReader.Eink");
+        if (launch == null) {
+            Toast.makeText(this, "Reader app not found", Toast.LENGTH_SHORT).show();
+            return;
         }
+        open(launch);
     }
 
-    /**
-     * Opens the stock screen on one of its tabs. Only Notes needs this; the
-     * other tiles have screens of their own.
-     *
-     * The JSON has to carry every field the stock launcher sends itself. A
-     * shorter one crashed it (NPE in onNewIntent) when I tried OPEN_STORAGE.
-     */
-    private static Intent stockTab(String action) {
-        return new Intent(HomeRouter.ACTION_MAIN_SCREEN)
-                .setComponent(HomeRouter.STOCK_MAIN)
-                .putExtra("json", "{\"action\":\"" + action + "\",\"extras\":{},"
-                        + "\"intentFlag\":-1,\"returnAction\":\"NOTHING\",\"tabType\":-1}");
+    /** Return directly to the Chitech launcher shipped with the Musnap X. */
+    private Intent stockHomeIntent() {
+        return new Intent(Intent.ACTION_MAIN)
+                .addCategory(Intent.CATEGORY_HOME)
+                .setComponent(new ComponentName("com.szzy.ireader.ink.launcher",
+                        "com.szzy.ireader.ink.launcher.core.LauncherActivity"));
     }
 
     private void open(final Intent intent) {
