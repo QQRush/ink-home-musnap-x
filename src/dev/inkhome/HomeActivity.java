@@ -394,11 +394,11 @@ public class HomeActivity extends Activity {
                         "com.szzy.ireader.settings.MainActivity"));
     }
 
-    /** Open the iReader application installed on the Musnap X. */
+    /** Open KOReader installed on the Musnap X. */
     private void openReader() {
-        Intent launch = getPackageManager().getLaunchIntentForPackage("com.zhangyue.iReader.Eink");
+        Intent launch = getPackageManager().getLaunchIntentForPackage("org.koreader.launcher");
         if (launch == null) {
-            Toast.makeText(this, "Reader app not found", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "KOReader not found", Toast.LENGTH_SHORT).show();
             return;
         }
         open(launch);
