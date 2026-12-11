@@ -30,10 +30,14 @@
             android:stateNotNeeded="true"
             android:excludeFromRecents="true"
             android:configChanges="orientation|screenSize|keyboardHidden|fontScale|density">
+            <!-- Keep HOME qualification separate from the app-launcher entry. -->
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.HOME" />
+            </intent-filter>
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
-                <category android:name="android.intent.category.HOME" />
             </intent-filter>
         </activity>
 
