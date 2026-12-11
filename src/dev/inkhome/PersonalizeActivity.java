@@ -1,6 +1,8 @@
 package dev.inkhome;
 
 import android.app.Activity;
+import android.content.Context;
+import android.content.res.Configuration;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
@@ -44,6 +46,13 @@ public class PersonalizeActivity extends Activity {
     private OwnerLine preview;
     private Glyph.Kind mark;
     private final Map<Glyph.Kind, FrameLayout> markCells = new EnumMap<>(Glyph.Kind.class);
+
+    @Override
+    protected void attachBaseContext(Context newBase) {
+        Configuration configuration = new Configuration(newBase.getResources().getConfiguration());
+        configuration.densityDpi = 480;
+        super.attachBaseContext(newBase.createConfigurationContext(configuration));
+    }
 
     @Override
     protected void onCreate(Bundle state) {
