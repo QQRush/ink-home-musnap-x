@@ -148,8 +148,8 @@ public class HomeActivity extends Activity {
                 secondary(Glyph.Kind.FOLDER, "Files",
                         new Intent(Intent.ACTION_OPEN_DOCUMENT)
                                 .setType("*/*").addCategory(Intent.CATEGORY_OPENABLE)),
-                secondary(Glyph.Kind.SLIDERS, "Settings", new Intent(Settings.ACTION_SETTINGS)),
-                secondary(Glyph.Kind.GRID, "Original home", stockHomeIntent())),
+                secondary(Glyph.Kind.SLIDERS, "Settings", musnapSettingsIntent()),
+                secondary(Glyph.Kind.GRID, "Musnap home", stockHomeIntent())),
                 widthMatch(dp(84)));
         page.addView(rule(), ruleParams(dp(3), 0, dp(18)));
 
@@ -377,6 +377,13 @@ public class HomeActivity extends Activity {
     private Intent musnapActivity(String className) {
         return new Intent(Intent.ACTION_MAIN)
                 .setComponent(new ComponentName("com.zhangyue.iReader.Eink", className));
+    }
+
+    /** Open the native Musnap settings activity. */
+    private Intent musnapSettingsIntent() {
+        return new Intent(Intent.ACTION_MAIN)
+                .setComponent(new ComponentName("com.szzy.ireader.settings",
+                        "com.szzy.ireader.settings.MainActivity"));
     }
 
     /** Open the iReader application installed on the Musnap X. */
