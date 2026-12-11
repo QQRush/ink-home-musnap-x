@@ -85,7 +85,7 @@ public class HomeActivity extends Activity {
     @Override
     protected void attachBaseContext(Context newBase) {
         Configuration configuration = new Configuration(newBase.getResources().getConfiguration());
-        configuration.densityDpi = 400;
+        configuration.densityDpi = 320;
         super.attachBaseContext(newBase.createConfigurationContext(configuration));
     }
 
